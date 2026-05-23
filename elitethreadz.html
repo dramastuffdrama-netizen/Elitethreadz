@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteThreadz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --light: #f8f7f4;
+    --gray: #888;
+    --red: #c0392b;
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); }
+
+  /* PROMO BANNER */
+  .promo-banner {
+    background: var(--black);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    overflow: hidden;
+    padding: 10px 0;
+  }
+  .promo-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: scroll 25s linear infinite;
+    width: max-content;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .promo-track span { color: var(--white); }
+  .promo-track strong { color: var(--gold); }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid #e8e8e8;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: var(--black);
+  }
+  .logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cart-btn {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 9px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .cart-btn:hover { background: var(--gold); }
+
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+    color: var(--white);
+    padding: 60px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* PREORDER BANNER */
+  .preorder-bar {
+    background: var(--gold);
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+  .preorder-bar a { color: var(--black); text-decoration: underline; cursor: pointer; }
+
+  /* SECTIONS */
+  section { padding: 56px 24px; }
+  .section-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .section-header p {
+    font-size: 14px;
+    color: var(--gray);
+  }
+  .section-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+
+  /* CATEGORY TABS */
+  .cat-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .cat-tab {
+    padding: 8px 20px;
+    border: 1.5px solid #ddd;
+    background: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cat-tab.active, .cat-tab:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1px solid #efefef;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    transform: translateY(-3px);
+  }
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--black);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 8px;
+    border-radius: 2px;
+    z-index: 2;
+    text-transform: uppercase;
+  }
+  .badge.sale { background: var(--red); }
+  .badge.preorder { background: var(--gold); color: var(--black); }
+  .badge.new { background: #1a6b3c; }
+  .product-img {
+    width: 100%;
+    height: 200px;
+    background: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+  }
+  .product-info { padding: 14px 16px 18px; }
+  .product-brand {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .product-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .product-price { display: flex; align-items: center; gap: 8px; }
+  .price-current {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .price-original {
+    font-size: 13px;
+    color: #bbb;
+    text-decoration: line-through;
+  }
+  .price-deposit {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .product-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-add {
+    flex: 1;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-add:hover { background: var(--gold); color: var(--black); }
+  .btn-preorder {
+    flex: 1;
+    background: transparent;
+    color: var(--black);
+    border: 1.5px solid var(--gold);
+    padding: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-preorder:hover { background: var(--gold); }
+
+  /* FLASH DEALS */
+  .flash-bg { background: var(--light); }
+  .flash-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .flash-icon { font-size: 28px; }
+  .flash-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+  }
+
+  /* HOW IT WORKS */
+  .how-bg { background: var(--black); color: var(--white); }
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .how-card { text-align: center; }
+  .how-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+  .how-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+  .how-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* PAYMENT OPTIONS */
+  .pay-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .pay-card {
+    border: 2px solid #efefef;
+    border-radius: 6px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .pay-card:hover { border-color: var(--gold); }
+  .pay-card .pay-icon { font-size: 40px; margin-bottom: 12px; }
+  .pay-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .pay-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .pay-card .note {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.5);
+    padding: 40px 24px 24px;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  footer .footer-logo span { color: var(--gold); }
+  footer p { font-size: 13px; margin-bottom: 20px; }
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  footer .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer .footer-links a:hover { color: var(--gold); }
+  footer .copy { font-size: 11px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 36px;
+    max-width: 440px;
+    width: 100%;
+    position: relative;
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .modal p { font-size: 13px; color: var(--gray); margin-bottom: 20px; line-height: 1.6; }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--gray);
+    background: none;
+    border: none;
+  }
+  .modal input, .modal select {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    padding: 11px 14px;
+    font-size: 14px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .modal input:focus, .modal select:focus { border-color: var(--gold); }
+  .modal .deposit-note {
+    background: #fffbf0;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    padding: 12px;
+    font-size: 12px;
+    color: #7a5c00;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .modal .btn-primary { width: 100%; padding: 14px; font-size: 13px; }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .pay-grid { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .product-img { height: 150px; font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <div class="promo-track">
+    <span>🔥 <strong>Preorder Now</strong> — Reserve with a small deposit, pay the rest on arrival</span>
+    <span>💳 <strong>Card or Cash</strong> — Flexible payment options available</span>
+    <span>📦 <strong>Free Delivery</strong> — On all card payments over $500</span>
+    <span>✨ <strong>Louis Vuitton · Dior · Chanel · Bottega Veneta</strong> — All styles in stock</span>
+    <span>🔥 <strong>Preorder Now</strong> — Reserve with a small deposit, pay the rest on arrival</span>
+    <span>💳 <strong>Card or Cash</strong> — Flexible payment options available</span>
+    <span>📦 <strong>Free Delivery</strong> — On all card payments over $500</span>
+    <span>✨ <strong>Louis Vuitton · Dior · Chanel · Bottega Veneta</strong> — All styles in stock</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Elite<span>Threadz</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Shoes</a></li>
+    <li><a href="#">Clothing</a></li>
+    <li><a href="#">Accessories</a></li>
+    <li><a href="#">Preorder</a></li>
+    <li><a href="#">Request Item</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openModal('cart')">🛒 Cart (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Resell — Est. by Iverson Flanders</div>
+    <h1>Wear What<br><em>Legends</em> Wear</h1>
+    <p>Authentic designer shoes, clothing & accessories. Preorder your piece before it sells out — pay a deposit now, the rest when it's yours.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('#shoes')">Shop Now</button>
+      <button class="btn-outline" onclick="openModal('preorder')">Preorder an Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- PREORDER BAR -->
+<div class="preorder-bar">
+  🏷️ Can't find your size? <a onclick="openModal('request')">Request any item</a> — pay a small hold fee, full price on confirmation.
+</div>
+
+<!-- FLASH DEALS -->
+<section class="flash-bg" id="deals">
+  <div class="flash-header">
+    <span class="flash-icon">⚡</span>
+    <h2>Weekly Flash Deals</h2>
+    <span class="flash-icon">⚡</span>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="badge sale">30% OFF</div>
+      <div class="product-img">👟</div>
+      <div class="product-info">
+        <div class="product-brand">Louis Vuitton</div>
+        <div class="product-name">LV Trainer Sneaker — White/Brown Monogram</div>
+        <div class="product-price">
+          <span class="price-current">$910</span>
+          <span class="price-original">$1,300</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge sale">25% OFF</div>
+      <div class="product-img">👠</div>
+      <div class="product-info">
+        <div class="product-brand">Chanel</div>
+        <div class="product-name">Chanel Cap-Toe Ballet Flat — Black/Beige</div>
+        <div class="product-price">
+          <span class="price-current">$712</span>
+          <span class="price-original">$950</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge sale">20% OFF</div>
+      <div class="product-img">🥿</div>
+      <div class="product-info">
+        <div class="product-brand">Bottega Veneta</div>
+        <div class="product-name">BV Puddle Boot — Acid Green</div>
+        <div class="product-price">
+          <span class="price-current">$760</span>
+          <span class="price-original">$950</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge sale">35% OFF</div>
+      <div class="product-img">👞</div>
+      <div class="product-info">
+        <div class="product-brand">Dior</div>
+        <div class="product-name">Dior B23 High-Top Sneaker — Oblique Canvas</div>
+        <div class="product-price">
+          <span class="price-current">$585</span>
+          <span class="price-original">$900</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEW ARRIVALS: SHOES -->
+<section id="shoes">
+  <div class="section-header">
+    <h2>New Arrivals — Shoes</h2>
+    <p>Fresh drops from the world's top houses</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="cat-tabs">
+    <button class="cat-tab active">All</button>
+    <button class="cat-tab">Louis Vuitton</button>
+    <button class="cat-tab">Dior</button>
+    <button class="cat-tab">Chanel</button>
+    <button class="cat-tab">Bottega</button>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <div class="product-img">👟</div>
+      <div class="product-info">
+        <div class="product-brand">Louis Vuitton</div>
+        <div class="product-name">LV Run Away Sneaker — Damier Canvas</div>
+        <div class="product-price"><span class="price-current">$1,150</span></div>
+        <div class="price-deposit">Preorder deposit: $150</div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge preorder">Preorder</div>
+      <div class="product-img">👡</div>
+      <div class="product-info">
+        <div class="product-brand">Dior</div>
+        <div class="product-name">Dior D-Stiletto Pump — Patent Leather</div>
+        <div class="product-price"><span class="price-current">$1,050</span></div>
+        <div class="price-deposit">Preorder deposit: $120</div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <div class="product-img">🥾</div>
+      <div class="product-info">
+        <div class="product-brand">Chanel</div>
+        <div class="product-name">Chanel Lace-Up Boot — Quilted Leather</div>
+        <div class="product-price"><span class="price-current">$1,380</span></div>
+        <div class="price-deposit">Preorder deposit: $180</div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <div class="product-img">🩴</div>
+      <div class="product-info">
+        <div class="product-brand">Bottega Veneta</div>
+        <div class="product-name">BV Stretch Sandal — Intrecciato Leather</div>
+        <div class="product-price"><span class="price-current">$870</span></div>
+        <div class="price-deposit">Preorder deposit: $100</div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLOTHING -->
+<section class="flash-bg" id="clothing">
+  <div class="section-header">
+    <h2>Clothing</h2>
+    <p>Psycho Bunny, polo tees & tracksuits</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <div class="product-img">👕</div>
+      <div class="product-info">
+        <div class="product-brand">Psycho Bunny</div>
+        <div class="product-name">Classic Logo Polo Tee — Navy</div>
+        <div class="product-price"><span class="price-current">$95</span></div>
+        <div class="product-actions"><button class="btn-add">Add to Cart</button></div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <div class="product-img">🧥</div>
+      <div class="product-info">
+        <div class="product-brand">Psycho Bunny</div>
+        <div class="product-name">Bunny Tracksuit Set — Black/Gold</div>
+        <div class="product-price"><span class="price-current">$245</span></div>
+        <div class="product-actions"><button class="btn-add">Add to Cart</button></div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">👔</div>
+      <div class="product-info">
+        <div class="product-brand">Polo Tees</div>
+        <div class="product-name">Embroidered Polo — White Signature</div>
+        <div class="product-price"><span class="price-current">$80</span></div>
+        <div class="product-actions"><button class="btn-add">Add to Cart</button></div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge preorder">Preorder</div>
+      <div class="product-img">🩳</div>
+      <div class="product-info">
+        <div class="product-brand">Psycho Bunny</div>
+        <div class="product-name">Logo Tracksuit — Grey Marl</div>
+        <div class="product-price"><span class="price-current">$220</span></div>
+        <div class="price-deposit">Preorder deposit: $40</div>
+        <div class="product-actions">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-preorder" onclick="openModal('preorder')">Preorder</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section id="accessories">
+  <div class="section-header">
+    <h2>Accessories</h2>
+    <p>Designer hats, beanies & more</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <div class="product-img">🧢</div>
+      <div class="product-info">
+        <div class="product-brand">Louis Vuitton</div>
+        <div class="product-name">LV Monogram Baseball Cap</div>
+        <div class="product-price"><span class="price-current">$430</span></div>
+        <div class="product-actions"><button class="btn-add">Add to Cart</button></div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">🎩</div>
+      <div class="product-info">
+        <div class="product-brand">Dior</div>
+        <div class="product-name">Dior Oblique Beanie — Cashmere</div>
+        <div class="product-price"><span class="price-current">$340</span></div>
+        <div class="product-actions"><button class="btn-add">Add to Cart</button></div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="badge new">New</div>
+      <div class="product-img">🧣</div>
+      <div class="product-info">
+        <div class="product-brand">Chanel</div>
+        <div class="product-name">CC Logo Knit Beanie — Black</div>
+        <div class="product-price"><span class="price-current">$520</span></div>
+        <div class="product-actions"><button class="btn-add">Add to Cart</button></div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">🎓</div>
+      <div class="product-info">
+        <div class="product-brand">Bottega Veneta</div>
+        <div class="product-name">BV Intrecciato Bucket Hat</div>
+        <div class="product-price"><span class="price-current">$480</span></div>
+        <div class="product-actions"><button class="btn-add">Add to Cart</button></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg">
+  <div class="section-header">
+    <h2 style="color:white">How It Works</h2>
+    <p style="color:rgba(255,255,255,0.5)">Simple. Flexible. Yours.</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-icon">🔍</div>
+      <h3>Browse & Choose</h3>
+      <p>Find your item or request something specific. We source from top designer houses worldwide.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-icon">💰</div>
+      <h3>Pay a Deposit</h3>
+      <p>Reserve your item with a small preorder deposit. No full payment until it's confirmed and ready.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-icon">✅</div>
+      <h3>Get Confirmed</h3>
+      <p>Once your item is confirmed, you'll receive a notification and pay the remaining balance.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-icon">📦</div>
+      <h3>Receive It</h3>
+      <p>Get your piece delivered or arrange cash in hand pickup. Delivery fee applies for cash orders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT OPTIONS -->
+<section>
+  <div class="section-header">
+    <h2>Payment Options</h2>
+    <p>We keep it flexible for you</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="pay-grid">
+    <div class="pay-card">
+      <div class="pay-icon">💳</div>
+      <h3>Credit / Debit Card</h3>
+      <p>Secure online checkout. Pay your deposit now and the remainder when your item is confirmed.</p>
+      <div class="note">✓ No delivery fee on card orders</div>
+    </div>
+    <div class="pay-card">
+      <div class="pay-icon">💵</div>
+      <h3>Cash in Hand</h3>
+      <p>Prefer to pay cash? No problem. Pay on delivery or arrange a pickup with Iverson directly.</p>
+      <div class="note">⚠ Delivery fee applies for cash orders</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Elite<span>Threadz</span></div>
+  <p>Curated by Iverson Flanders · Premium Designer Resell</p>
+  <div class="footer-links">
+    <a href="#">Shoes</a>
+    <a href="#">Clothing</a>
+    <a href="#">Accessories</a>
+    <a href="#">Preorder</a>
+    <a href="#">Request Item</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="copy">© 2026 EliteThreadz. All rights reserved. | elitethreadz.com</div>
+</footer>
+
+<!-- PREORDER MODAL -->
+<div class="modal-overlay" id="modal-preorder">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('preorder')">×</button>
+    <h3>Preorder an Item</h3>
+    <p>Reserve your item with a small deposit. You'll be contacted once confirmed, then pay the remaining balance.</p>
+    <div class="deposit-note">
+      💡 <strong>How it works:</strong> Pay a small deposit today → We confirm availability → You pay the remaining balance → Item is yours.
+    </div>
+    <input type="text" placeholder="Your Full Name">
+    <input type="text" placeholder="Phone Number or Email">
+    <input type="text" placeholder="Item Name & Brand (e.g. LV Trainer, Size 10)">
+    <select>
+      <option>Pay deposit by Card</option>
+      <option>Pay deposit by Cash in Hand</option>
+    </select>
+    <button class="btn-primary">Submit Preorder Request</button>
+  </div>
+</div>
+
+<!-- REQUEST MODAL -->
+<div class="modal-overlay" id="modal-request">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('request')">×</button>
+    <h3>Request a Specific Item</h3>
+    <p>Don't see what you want? Tell us and we'll source it. Pay a small hold fee, full price on confirmation.</p>
+    <input type="text" placeholder="Your Full Name">
+    <input type="text" placeholder="Phone Number or Email">
+    <input type="text" placeholder="Item you want (brand, style, size, color)">
+    <input type="text" placeholder="Your budget (optional)">
+    <select>
+      <option>Pay hold fee by Card</option>
+      <option>Pay hold fee by Cash in Hand</option>
+    </select>
+    <button class="btn-primary">Submit Request</button>
+  </div>
+</div>
+
+<script>
+  function openModal(type) {
+    document.getElementById('modal-' + type).classList.add('open');
+  }
+  function closeModal(type) {
+    document.getElementById('modal-' + type).classList.remove('open');
+  }
+  document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', function(e) {
+      if (e.target === el) el.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
